@@ -1,0 +1,16 @@
+name: Compose Check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  compose-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Docker Compose
+        run: docker compose config -q
