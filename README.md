@@ -18,3 +18,13 @@ Repository ini berisi konfigurasi Docker Compose untuk menjalankan WordPress dan
 ## Validasi
 
 Workflow Compose Check dijalankan secara otomatis ketika ada push ke branch main atau Pull Request.
+## Dokumentasi Screenshot
+
+### 1. GitHub Actions Berhasil
+![GitHub Actions Berhasil](screenshots/1-actions-berhasil.png)
+
+### 2. Pull Request Gagal
+![Pull Request Gagal](screenshots/2-pr-gagal.png)
+
+### 3. Badge GitHub Actions
+![Badge GitHub Actions](screenshots/3-badge-readme.png)
