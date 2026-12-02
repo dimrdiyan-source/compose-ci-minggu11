@@ -2,15 +2,15 @@ name: Compose Check
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 jobs:
-  compose-check:
+  validate:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Validate Docker Compose
+      - uses: actions/checkout@v6
+      - name: Siapkan .env dari contoh
+        run: cp .env.example .env
+      - name: Validasi file compose
         run: docker compose config -q
