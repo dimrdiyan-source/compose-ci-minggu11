@@ -1,36 +1,35 @@
-
 services:
-  # Service 1: Web Server Nginx
-  web_app:
-    image: nginx:alpine
-    container_name: nginx_web
-    ports:
-      - "${PORT}:80"
-    volumes:
-      - ./html:/usr/share/nginx/html:ro
-    networks:
-      - backend_net
-    restart: always
-
-  # Service 2: Database PostgreSQL
-  database:
-    image: postgres:15-alpine
-    container_name: postgres_db
+  db_mysql:
+    image: mariadb:11.4
     environment:
-      POSTGRES_DB: dbsistem
-      POSTGRES_USER: admin
-      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: wordpress_db
+      MYSQL_USER: wp_user
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
     volumes:
-      - db_data:/var/lib/postgresql/data
+      - wp_data:/var/lib/mysql
     networks:
-      - backend_net
+      - wp_network
     restart: always
 
-# Deklarasi Volume Permanen
-volumes:
-  db_data:
+  wordpress:
+    image: wordpress:latest
+    ports:
+      - "8000:80"
+    environment:
+      WORDPRESS_DB_HOST: db_mysql
+      WORDPRESS_DB_USER: wp_user
+      WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD}
+      WORDPRESS_DB_NAME: wordpress_db
+    depends_on:
+      - db_mysql
+    networks:
+      - wp_network
+    restart: always
 
-# Deklarasi Jaringan Internal
+volumes:
+  wp_data:
+
 networks:
-  backend_net:
+  wp_network:
     driver: bridge
